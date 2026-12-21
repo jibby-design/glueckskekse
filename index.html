@@ -1,518 +1,286 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
-  <head>
-    <meta charset="utf-8" />
-    <!-- Sorgt dafür, dass die Seite auf dem Handy in der richtigen Größe angezeigt wird -->
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <title>Dein Glückskeks</title>
-    <style>
-      /* ---------- FARBEN (hier kannst du das Aussehen ändern) ---------- */
-      :root {
-        --bg: #1d2142; /* Hintergrund außen */
-        --bg2: #2b3060; /* Hintergrund heller, oben in der Mitte */
-        --slip: #e3ddaa; /* Farbe des Zettels */
-        --ink: #4a472a; /* Schriftfarbe auf dem Zettel */
-        --jade: #9fd0b9; /* Farbe des Fokus-Rahmens (für Tastatur-Bedienung) */
-        color-scheme: dark;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        min-height: 100%;
-        margin: 0;
-      }
+<head>
+<meta charset="utf-8">
+<!-- Sorgt dafür, dass die Seite auf dem Handy in der richtigen Größe angezeigt wird -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dein Glückskeks</title>
+<style>
+  /* ---------- FARBEN (hier kannst du das Aussehen ändern) ---------- */
+  :root {
+    --bg: #1d2142;        /* Hintergrund außen */
+    --bg2: #2b3060;       /* Hintergrund heller, oben in der Mitte */
+    --slip: #e3ddaa;      /* Farbe des Zettels */
+    --ink: #4a472a;       /* Schriftfarbe auf dem Zettel */
+    --jade: #9fd0b9;      /* Farbe des Fokus-Rahmens (für Tastatur-Bedienung) */
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; margin: 0; }
 
-      /* ---------- SEITE ---------- */
-      body {
-        background: radial-gradient(
-            ellipse at 50% 15%,
-            var(--bg2),
-            var(--bg) 70%
-          )
-          fixed;
-        color: #f3efe0;
-        /* moderne Schrift ohne Serifen, nimmt die Standardschrift des Geräts */
-        font-family:
-          system-ui,
-          -apple-system,
-          "Segoe UI",
-          Roboto,
-          "Helvetica Neue",
-          Arial,
-          sans-serif;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center; /* alles mittig */
-        padding: max(24px, env(safe-area-inset-top)) 20px
-          max(28px, env(safe-area-inset-bottom));
-        text-align: center;
-        -webkit-tap-highlight-color: transparent;
-      }
-      main {
-        width: 100%;
-        max-width: 420px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        perspective: 900px; /* gibt dem Zettel beim Aufklappen räumliche Tiefe */
-      }
+  /* ---------- SEITE ---------- */
+  body {
+    background: radial-gradient(ellipse at 50% 15%, var(--bg2), var(--bg) 70%) fixed;
+    color: #f3efe0;
+    /* moderne Schrift ohne Serifen, nimmt die Standardschrift des Geräts */
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; /* alles mittig */
+    padding: max(24px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+    text-align: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  main {
+    width: 100%; max-width: 420px;
+    display: flex; flex-direction: column; align-items: center;
+    perspective: 900px;   /* gibt dem Zettel beim Aufklappen räumliche Tiefe */
+  }
 
-      /* ---------- KEKS ---------- */
-      #cookie {
-        position: relative;
-        z-index: 2; /* liegt über dem Hintergrund, aber unter dem Zettel */
-        display: block;
-        width: min(80vw, 330px);
-        background: none;
-        border: 0;
-        padding: 0;
-        cursor: pointer;
-      }
-      #cookie {
-        animation: erscheinen 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-      } /* sanftes Einblenden beim Laden */
-      @keyframes erscheinen {
-        from {
-          opacity: 0;
-          transform: translateY(14px) scale(0.94);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
-      #cookie:focus-visible {
-        outline: 3px solid var(--jade);
-        outline-offset: 8px;
-        border-radius: 24px;
-      }
-      svg {
-        display: block;
-        width: 100%;
-        height: auto;
-        overflow: visible;
-        transform-origin: 50% 92%;
-      }
+  /* ---------- KEKS ---------- */
+  #cookie {
+    position: relative; z-index: 2;       /* liegt über dem Hintergrund, aber unter dem Zettel */
+    display: block; width: min(80vw, 330px);
+    background: none; border: 0; padding: 0; cursor: pointer;
+  }
+  #cookie { animation: erscheinen .7s cubic-bezier(.22,1,.36,1) both; }  /* sanftes Einblenden beim Laden */
+  @keyframes erscheinen { from { opacity: 0; transform: translateY(14px) scale(.94); } to { opacity: 1; transform: none; } }
+  #cookie:focus-visible { outline: 3px solid var(--jade); outline-offset: 8px; border-radius: 24px; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; transform-origin: 50% 92%; }
 
-      /* Die beiden Keks-Hälften drehen sich um ihre untere Mitte */
-      .half {
-        transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
-        will-change: transform;
-        transform-box: view-box;
-        transform-origin: 160px 242px;
-      }
-      /* Offener Zustand: linke Hälfte nach links kippen, rechte nach rechts */
-      .open #left {
-        transform: translate(-44px, 6px) rotate(-17deg);
-      }
-      .open #right {
-        transform: translate(44px, 6px) rotate(17deg);
-      }
-      /* Helle Bruchkante: erst beim Öffnen sichtbar */
-      .rim {
-        opacity: 0;
-        transition: opacity 0.3s;
-      }
-      .open .rim {
-        opacity: 1;
-      }
-      /* Leichtes Wackeln, solange der Keks noch zu ist */
-      .wobble {
-        animation: wobble 1.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
-      }
-      @keyframes wobble {
-        0%,
-        100% {
-          transform: rotate(0deg);
-        }
-        25% {
-          transform: rotate(-1.8deg);
-        }
-        75% {
-          transform: rotate(1.8deg);
-        }
-      }
+  /* Die beiden Keks-Hälften drehen sich um ihre untere Mitte */
+  .half { transition: transform 1.1s cubic-bezier(.22,1,.36,1); will-change: transform; transform-box: view-box; transform-origin: 160px 242px; }
+  /* Offener Zustand: linke Hälfte nach links kippen, rechte nach rechts */
+  .open #left  { transform: translate(-44px, 6px) rotate(-17deg); }
+  .open #right { transform: translate(44px, 6px) rotate(17deg); }
+  /* Helle Bruchkante: erst beim Öffnen sichtbar */
+  .rim { opacity: 0; transition: opacity .3s; }
+  .open .rim { opacity: 1; }
+  /* Leichtes Wackeln, solange der Keks noch zu ist */
+  .wobble { animation: wobble 1.4s cubic-bezier(.45,.05,.55,.95) infinite; }
+  @keyframes wobble { 0%,100% { transform: rotate(0deg); } 25% { transform: rotate(-1.8deg); } 75% { transform: rotate(1.8deg); } }
 
-      /* ---------- ZETTEL ---------- */
-      .slip {
-        position: relative;
-        z-index: 3; /* liegt vor dem Keks */
-        width: min(88vw, 360px);
-        min-height: 64px; /* Startwert; das Skript passt die Breite an die Textlänge an */
-        margin-top: -52px; /* überlappt den unteren Teil des Kekses */
-        padding: 18px 26px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 4px;
-        color: var(--ink);
-        /* weicher Schatten an den Rändern links und rechts, darunter die Papierfarbe */
-        background:
-          linear-gradient(
-            90deg,
-            rgba(160, 150, 70, 0.24),
-            rgba(160, 150, 70, 0) 9%,
-            rgba(160, 150, 70, 0) 91%,
-            rgba(160, 150, 70, 0.24)
-          ),
-          var(--slip);
-        border-radius: 2px;
-        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
-        opacity: 0; /* zu Beginn unsichtbar und im Keks versteckt */
-        transform: translate3d(0, -120px, 0) scale(0.4) rotateX(90deg); /* klein, flach, im Keks */
-        transform-origin: 50% 0; /* klappt an der Oberkante auf */
-        will-change: transform, opacity;
-        /* Zurück in den Keks (beim Schließen): schnell und weich */
-        transition:
-          transform 0.5s cubic-bezier(0.4, 0, 0.8, 0.4),
-          opacity 0.3s ease 0.2s;
-      }
-      /* Aufklappen: eine einzige sanfte Bewegung, startet kurz nachdem der Keks aufbricht */
-      .slip.show {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1) rotateX(0deg); /* nach vorne aufgeklappt */
-        transition:
-          transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s,
-          opacity 0.3s ease 0.3s;
-      }
-      .month {
-        font-size: 0.72rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: #8b8756;
-        margin: 0;
-      }
-      .month:empty {
-        display: none;
-      } /* ohne Monatsangabe verschwindet die Zeile */
-      .msg {
-        font-size: clamp(1rem, 4.2vw, 1.12rem);
-        line-height: 1.45;
-        font-weight: 500;
-        margin: 0;
-        hyphens: auto;
-        text-wrap: balance;
-      }
+  /* ---------- ZETTEL ---------- */
+  .slip {
+    position: relative; z-index: 3;                 /* liegt vor dem Keks */
+    width: min(88vw, 360px); min-height: 64px;      /* Startwert; das Skript passt die Breite an die Textlänge an */
+    margin-top: -52px;                              /* überlappt den unteren Teil des Kekses */
+    padding: 18px 26px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px;
+    color: var(--ink);
+    /* weicher Schatten an den Rändern links und rechts, darunter die Papierfarbe */
+    background:
+      linear-gradient(90deg, rgba(160,150,70,.24), rgba(160,150,70,0) 9%, rgba(160,150,70,0) 91%, rgba(160,150,70,.24)),
+      var(--slip);
+    border-radius: 2px;
+    box-shadow: 0 10px 22px rgba(0,0,0,.35);
+    opacity: 0;                                     /* zu Beginn unsichtbar und im Keks versteckt */
+    transform: translate3d(0,-120px,0) scale(.4) rotateX(90deg);   /* klein, flach, im Keks */
+    transform-origin: 50% 0;                        /* klappt an der Oberkante auf */
+    will-change: transform, opacity;
+    /* Zurück in den Keks (beim Schließen): schnell und weich */
+    transition: transform .5s cubic-bezier(.4,0,.8,.4), opacity .3s ease .2s;
+  }
+  /* Aufklappen: eine einzige sanfte Bewegung, startet kurz nachdem der Keks aufbricht */
+  .slip.show {
+    opacity: 1;
+    transform: translate3d(0,0,0) scale(1) rotateX(0deg);   /* nach vorne aufgeklappt */
+    transition: transform 1.4s cubic-bezier(.22,1,.36,1) .3s, opacity .3s ease .3s;
+  }
+  .month { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: #8b8756; margin: 0; }
+  .month:empty { display: none; }  /* ohne Monatsangabe verschwindet die Zeile */
+  .msg { font-size: clamp(1rem, 4.2vw, 1.12rem); line-height: 1.45; font-weight: 500; margin: 0; hyphens: auto; text-wrap: balance; }
 
-      /* ---------- KLEINER HINWEISTEXT UNTEN ---------- */
-      .hint {
-        margin: 22px 0 0;
-        font-size: 0.95rem;
-        color: #aab0d8;
-        min-height: 1.4em;
-      }
+  /* ---------- KLEINER HINWEISTEXT UNTEN ---------- */
+  .hint { margin: 22px 0 0; font-size: .95rem; color: #aab0d8; min-height: 1.4em; }
 
-      /* Wer am Handy "Bewegungen reduzieren" eingestellt hat, bekommt keine Animationen */
-      @media (prefers-reduced-motion: reduce) {
-        .half,
-        .rim {
-          transition: none;
-        }
-        .slip,
-        .slip.show {
-          transition: none;
-        }
-        #cookie {
-          animation: none;
-        }
-        .wobble {
-          animation: none;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <!-- Der Keks ist ein Button, damit man ihn antippen kann -->
-      <button id="cookie" aria-label="Glückskeks öffnen">
-        <!-- Der Keks ist als Vektorgrafik (SVG) gezeichnet, deshalb ist er immer scharf -->
-        <svg viewBox="0 0 320 260" aria-hidden="true" id="svg" class="wobble">
-          <defs>
-            <!-- Umrisse der linken und rechten Hälfte (werden mehrfach wiederverwendet) -->
-            <path
-              id="pL"
-              d="M92 34 C70 40 40 70 28 108 C16 150 46 214 100 232 C124 240 144 242 160 242 L156 170 L162 140 L156 110 C130 90 112 60 92 34 Z"
-            />
-            <path
-              id="pR"
-              d="M222 22 C240 36 280 70 292 110 C300 150 274 214 220 232 C196 240 176 242 160 242 L156 170 L162 140 L156 110 C176 80 200 50 222 22 Z"
-            />
-            <!-- Zuschnitt: Sprenkel und Flächen sollen nicht über den Rand hinausragen -->
-            <clipPath id="cL"><use href="#pL" /></clipPath>
-            <clipPath id="cR"><use href="#pR" /></clipPath>
-          </defs>
+  /* Wer am Handy "Bewegungen reduzieren" eingestellt hat, bekommt keine Animationen */
+  @media (prefers-reduced-motion: reduce) {
+    .half, .rim { transition: none; }
+    .slip, .slip.show { transition: none; }
+    #cookie { animation: none; }
+    .wobble { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- Der Keks ist ein Button, damit man ihn antippen kann -->
+  <button id="cookie" aria-label="Glückskeks öffnen">
+    <!-- Der Keks ist als Vektorgrafik (SVG) gezeichnet, deshalb ist er immer scharf -->
+    <svg viewBox="0 0 320 260" aria-hidden="true" id="svg" class="wobble">
+      <defs>
+        <!-- Umrisse der linken und rechten Hälfte (werden mehrfach wiederverwendet) -->
+        <path id="pL" d="M92 34 C70 40 40 70 28 108 C16 150 46 214 100 232 C124 240 144 242 160 242 L156 170 L162 140 L156 110 C130 90 112 60 92 34 Z"/>
+        <path id="pR" d="M222 22 C240 36 280 70 292 110 C300 150 274 214 220 232 C196 240 176 242 160 242 L156 170 L162 140 L156 110 C176 80 200 50 222 22 Z"/>
+        <!-- Zuschnitt: Sprenkel und Flächen sollen nicht über den Rand hinausragen -->
+        <clipPath id="cL"><use href="#pL"/></clipPath>
+        <clipPath id="cR"><use href="#pR"/></clipPath>
+      </defs>
 
-          <!-- Schatten unter dem Keks -->
-          <ellipse
-            cx="160"
-            cy="248"
-            rx="120"
-            ry="9"
-            fill="#000"
-            opacity=".25"
-          />
+      <!-- Schatten unter dem Keks -->
+      <ellipse cx="160" cy="248" rx="120" ry="9" fill="#000" opacity=".25"/>
 
-          <!-- LINKE HÄLFTE (helleres Orange) -->
-          <g id="left" class="half">
-            <use href="#pL" fill="#ecb468" />
-            <g clip-path="url(#cL)">
-              <path
-                d="M96 52 C66 86 50 140 66 196 C86 214 110 222 132 224 C122 170 120 112 100 62 Z"
-                fill="#f2c485"
-              />
-              <!-- helle Fläche -->
-              <g id="spL"></g>
-              <!-- hier werden per Skript die Sprenkel eingefügt -->
-            </g>
-            <!-- helle Bruchkante, sichtbar nach dem Öffnen -->
-            <path
-              class="rim"
-              d="M156 110 L162 140 L156 170 L160 242"
-              fill="none"
-              stroke="#f6d39c"
-              stroke-width="6"
-              stroke-linejoin="round"
-              stroke-linecap="round"
-            />
-          </g>
+      <!-- LINKE HÄLFTE (helleres Orange) -->
+      <g id="left" class="half">
+        <use href="#pL" fill="#ecb468"/>
+        <g clip-path="url(#cL)">
+          <path d="M96 52 C66 86 50 140 66 196 C86 214 110 222 132 224 C122 170 120 112 100 62 Z" fill="#f2c485"/> <!-- helle Fläche -->
+          <g id="spL"></g> <!-- hier werden per Skript die Sprenkel eingefügt -->
+        </g>
+        <!-- helle Bruchkante, sichtbar nach dem Öffnen -->
+        <path class="rim" d="M156 110 L162 140 L156 170 L160 242" fill="none" stroke="#f6d39c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+      </g>
 
-          <!-- RECHTE HÄLFTE (dunkleres Orange) -->
-          <g id="right" class="half">
-            <use href="#pR" fill="#e3a04d" />
-            <g clip-path="url(#cR)">
-              <path
-                d="M162 112 C172 150 174 200 162 240 C196 238 230 222 262 190 C250 150 220 90 214 54 C200 76 182 98 162 112 Z"
-                fill="#e8aa58"
-              />
-              <g id="spR"></g>
-            </g>
-            <path
-              d="M160 108 C172 150 172 204 164 238"
-              fill="none"
-              stroke="#c97f3a"
-              stroke-width="5"
-              stroke-linecap="round"
-              opacity=".75"
-            />
-            <!-- Falte -->
-            <path
-              d="M284 130 C290 168 262 212 214 228"
-              fill="none"
-              stroke="#d58a3b"
-              stroke-width="5"
-              stroke-linecap="round"
-            />
-            <!-- dunkler Rand rechts -->
-            <path
-              class="rim"
-              d="M156 110 L162 140 L156 170 L160 242"
-              fill="none"
-              stroke="#f6d39c"
-              stroke-width="6"
-              stroke-linejoin="round"
-              stroke-linecap="round"
-            />
-          </g>
-        </svg>
-      </button>
+      <!-- RECHTE HÄLFTE (dunkleres Orange) -->
+      <g id="right" class="half">
+        <use href="#pR" fill="#e3a04d"/>
+        <g clip-path="url(#cR)">
+          <path d="M162 112 C172 150 174 200 162 240 C196 238 230 222 262 190 C250 150 220 90 214 54 C200 76 182 98 162 112 Z" fill="#e8aa58"/>
+          <g id="spR"></g>
+        </g>
+        <path d="M160 108 C172 150 172 204 164 238" fill="none" stroke="#c97f3a" stroke-width="5" stroke-linecap="round" opacity=".75"/> <!-- Falte -->
+        <path d="M284 130 C290 168 262 212 214 228" fill="none" stroke="#d58a3b" stroke-width="5" stroke-linecap="round"/> <!-- dunkler Rand rechts -->
+        <path class="rim" d="M156 110 L162 140 L156 170 L160 242" fill="none" stroke="#f6d39c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </button>
 
-      <!-- Der Zettel: Monat (klein) und Nachricht. Der Text wird per Skript eingesetzt -->
-      <section class="slip" id="slip" aria-live="polite">
-        <p class="month" id="month"></p>
-        <p class="msg" id="msg"></p>
-      </section>
+  <!-- Der Zettel: Monat (klein) und Nachricht. Der Text wird per Skript eingesetzt -->
+  <section class="slip" id="slip" aria-live="polite">
+    <p class="month" id="month"></p>
+    <p class="msg" id="msg"></p>
+  </section>
 
-      <p class="hint" id="hint"></p>
-    </main>
+  <p class="hint" id="hint"></p>
+</main>
 
-    <!-- Lädt die Datei mit den Nachrichten (muss im selben Ordner liegen!) -->
-    <script src="nachrichten.js"></script>
-    <script>
-      /* ============ HILFSDATEN ============ */
-      const MONATE = [
-        "Januar",
-        "Februar",
-        "März",
-        "April",
-        "Mai",
-        "Juni",
-        "Juli",
-        "August",
-        "September",
-        "Oktober",
-        "November",
-        "Dezember",
-      ];
-      const $ = (id) => document.getElementById(id); // Kurzform: $("msg") statt document.getElementById("msg")
+<!-- Lädt die Datei mit den Nachrichten (muss im selben Ordner liegen!) -->
+<script src="nachrichten.js"></script>
+<script>
+/* ============ HILFSDATEN ============ */
+const MONATE = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+const $ = id => document.getElementById(id);   // Kurzform: $("msg") statt document.getElementById("msg")
 
-      /* ============ SPRENKEL AUF DEM KEKS ============
+/* ============ SPRENKEL AUF DEM KEKS ============
    Zeichnet kleine dunkle Ovale auf beide Hälften.
    Die "Zufallswerte" sind fest vorgegeben, damit der Keks immer gleich aussieht. */
-      (function () {
-        let s = 11;
-        const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
-        const ns = "http://www.w3.org/2000/svg";
-        [
-          ["spL", 30, 150],
-          ["spR", 170, 288],
-        ].forEach(([id, x0, x1]) => {
-          const g = $(id);
-          for (let i = 0; i < 9; i++) {
-            // 9 Sprenkel pro Hälfte
-            const e = document.createElementNS(ns, "ellipse");
-            const x = x0 + rnd() * (x1 - x0),
-              y = 70 + rnd() * 150;
-            e.setAttribute("cx", x);
-            e.setAttribute("cy", y);
-            e.setAttribute("rx", 2 + rnd() * 2.5);
-            e.setAttribute("ry", 1.4 + rnd() * 1.6);
-            e.setAttribute(
-              "transform",
-              "rotate(" +
-                Math.round(rnd() * 160 - 80) +
-                " " +
-                x +
-                " " +
-                y +
-                ")",
-            );
-            e.setAttribute("fill", "#d38737");
-            e.setAttribute("opacity", ".85");
-            g.appendChild(e);
-          }
-        });
-      })();
+(function () {
+  let s = 11;
+  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const ns = "http://www.w3.org/2000/svg";
+  [["spL", 30, 150], ["spR", 170, 288]].forEach(([id, x0, x1]) => {
+    const g = $(id);
+    for (let i = 0; i < 9; i++) {                       // 9 Sprenkel pro Hälfte
+      const e = document.createElementNS(ns, "ellipse");
+      const x = x0 + rnd() * (x1 - x0), y = 70 + rnd() * 150;
+      e.setAttribute("cx", x); e.setAttribute("cy", y);
+      e.setAttribute("rx", 2 + rnd() * 2.5); e.setAttribute("ry", 1.4 + rnd() * 1.6);
+      e.setAttribute("transform", "rotate(" + Math.round(rnd() * 160 - 80) + " " + x + " " + y + ")");
+      e.setAttribute("fill", "#d38737"); e.setAttribute("opacity", ".85");
+      g.appendChild(e);
+    }
+  });
+})();
 
-      /* ============ NACHRICHT AUSWÄHLEN ============
+/* ============ NACHRICHT AUSWÄHLEN ============
    1. Code aus dem Link lesen (…/?k=k7x2m9)
    2. Passende Person in nachrichten.js suchen (sonst STANDARD)
    3. Nachricht des aktuellen Monats nehmen (sonst die zuletzt vorhandene) */
-      function pick() {
-        const params = new URLSearchParams(location.search);
-        const k = (params.get("k") || "").toLowerCase().trim(); // der Code aus dem Link
-        // Falls nachrichten.js nicht geladen wurde, zeigen wir stattdessen einen Fehlertext
-        const alle = typeof PERSONEN !== "undefined" ? PERSONEN : {};
-        const fallback =
-          typeof STANDARD !== "undefined"
-            ? STANDARD
-            : {
-                nachrichten: {
-                  "0000-01":
-                    "Die Datei nachrichten.js wurde nicht gefunden. Lade sie im selben Ordner wie index.html hoch.",
-                },
-              };
-        const person = Object.prototype.hasOwnProperty.call(alle, k)
-          ? alle[k]
-          : fallback;
+function pick() {
+  const params = new URLSearchParams(location.search);
+  const k = (params.get("k") || "").toLowerCase().trim();     // der Code aus dem Link
+  // Falls nachrichten.js nicht geladen wurde, zeigen wir stattdessen einen Fehlertext
+  const alle = typeof PERSONEN !== "undefined" ? PERSONEN : {};
+  const fallback = typeof STANDARD !== "undefined" ? STANDARD
+    : { nachrichten: { "0000-01": "Die Datei nachrichten.js wurde nicht gefunden. Lade sie im selben Ordner wie index.html hoch." } };
+  const person = Object.prototype.hasOwnProperty.call(alle, k) ? alle[k] : fallback;
 
-        const q = params.get("m"); // optional zum Testen: ?m=2027-02
-        const now = new Date();
-        const key = /^\d{4}-\d{2}$/.test(q || "")
-          ? q
-          : now.getFullYear() +
-            "-" +
-            String(now.getMonth() + 1).padStart(2, "0"); // z. B. "2027-01"
+  const q = params.get("m");                                  // optional zum Testen: ?m=2027-02
+  const now = new Date();
+  const key = /^\d{4}-\d{2}$/.test(q || "") ? q
+    : now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");  // z. B. "2027-01"
 
-        const keys = Object.keys(person.nachrichten).sort();
-        const use = keys.filter((x) => x <= key).pop() || keys[0]; // letzter Monat, der nicht in der Zukunft liegt
-        return { key: use, text: person.nachrichten[use] };
-      }
+  const keys = Object.keys(person.nachrichten).sort();
+  const use = keys.filter(x => x <= key).pop() || keys[0];    // letzter Monat, der nicht in der Zukunft liegt
+  return { key: use, text: person.nachrichten[use] };
+}
 
-      /* Nachricht und Monat in den Zettel schreiben */
-      const { key, text } = pick();
-      const [y, m] = key.split("-");
-      $("month").textContent = y === "0000" ? "" : MONATE[+m - 1] + " " + y;
-      $("msg").textContent = text;
+/* Nachricht und Monat in den Zettel schreiben */
+const { key, text } = pick();
+const [y, m] = key.split("-");
+$("month").textContent = y === "0000" ? "" : MONATE[+m - 1] + " " + y;
+$("msg").textContent = text;
 
-      /* ============ ZETTEL AN DIE TEXTLÄNGE ANPASSEN ============
+/* ============ ZETTEL AN DIE TEXTLÄNGE ANPASSEN ============
    Kurzer Satz = kurzer, schmaler Zettel. Langer Satz = breiterer Zettel mit mehr Zeilen.
    Das Skript probiert Breiten von klein nach groß aus, bis der Zettel ein
    schönes, flaches Format hat (Breite : Höhe = ZIEL). Mehr als MAXBREITE wird er nie. */
-      const ZIEL = 3.4; // gewünschtes Verhältnis Breite zu Höhe (größer = flacher und länger)
-      const MINBREITE = 150; // kleinste Zettelbreite in Pixeln
-      const MAXBREITE = 360; // größte Zettelbreite in Pixeln (auf kleinen Handys max. 88 % der Bildschirmbreite)
+const ZIEL = 3.4;          // gewünschtes Verhältnis Breite zu Höhe (größer = flacher und länger)
+const MINBREITE = 150;     // kleinste Zettelbreite in Pixeln
+const MAXBREITE = 360;     // größte Zettelbreite in Pixeln (auf kleinen Handys max. 88 % der Bildschirmbreite)
 
-      function passeZettelAn() {
-        const slip = $("slip");
-        const maxW = Math.min(window.innerWidth * 0.88, MAXBREITE);
-        const minW = Math.min(MINBREITE, maxW);
-        let w = minW;
-        for (; w < maxW; w += 6) {
-          slip.style.width = w + "px";
-          if (w / slip.offsetHeight >= ZIEL) break; // Format passt: nicht weiter verbreitern
-        }
-        slip.style.width = Math.min(w, maxW) + "px";
-      }
-      passeZettelAn(); // einmal beim Laden
-      addEventListener("resize", passeZettelAn); // und wenn sich die Fenstergröße ändert (z. B. Handy drehen)
+function passeZettelAn() {
+  const slip = $("slip");
+  const maxW = Math.min(window.innerWidth * 0.88, MAXBREITE);
+  const minW = Math.min(MINBREITE, maxW);
+  let w = minW;
+  for (; w < maxW; w += 6) {
+    slip.style.width = w + "px";
+    if (w / slip.offsetHeight >= ZIEL) break;   // Format passt: nicht weiter verbreitern
+  }
+  slip.style.width = Math.min(w, maxW) + "px";
+}
+passeZettelAn();                                  // einmal beim Laden
+addEventListener("resize", passeZettelAn);        // und wenn sich die Fenstergröße ändert (z. B. Handy drehen)
 
-      /* ============ ÖFFNEN UND SCHLIESSEN ============ */
-      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let isOpen = false;
+/* ============ ÖFFNEN UND SCHLIESSEN ============ */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let isOpen = false;
 
-      /* Wackeln weich beenden: aktuelle Neigung merken und sanft aufrichten (kein Ruck) */
-      function stopWobble() {
-        const svg = $("svg");
-        if (!svg.classList.contains("wobble")) return;
-        const t = getComputedStyle(svg).transform;
-        svg.classList.remove("wobble");
-        svg.style.transition = "none";
-        svg.style.transform = t;
-        svg.getBoundingClientRect(); // dem Browser Zeit geben, den Wert zu übernehmen
-        svg.style.transition = "transform .4s ease-out";
-        svg.style.transform = "none";
-      }
-      function startWobble() {
-        const svg = $("svg");
-        svg.style.transition = "";
-        svg.style.transform = "";
-        svg.classList.add("wobble");
-      }
+/* Wackeln weich beenden: aktuelle Neigung merken und sanft aufrichten (kein Ruck) */
+function stopWobble() {
+  const svg = $("svg");
+  if (!svg.classList.contains("wobble")) return;
+  const t = getComputedStyle(svg).transform;
+  svg.classList.remove("wobble");
+  svg.style.transition = "none";
+  svg.style.transform = t;
+  svg.getBoundingClientRect();            // dem Browser Zeit geben, den Wert zu übernehmen
+  svg.style.transition = "transform .4s ease-out";
+  svg.style.transform = "none";
+}
+function startWobble() {
+  const svg = $("svg");
+  svg.style.transition = ""; svg.style.transform = "";
+  svg.classList.add("wobble");
+}
 
-      function open() {
-        // Keks aufbrechen, Zettel aufklappen
-        isOpen = true;
-        stopWobble();
-        $("cookie").classList.add("open");
-        $("slip").classList.add("show");
-        $("hint").textContent = "Tippe auf den Keks, um ihn nochmal zu öffnen.";
-        $("cookie").setAttribute("aria-label", "Glückskeks nochmal öffnen");
-      }
-      function close() {
-        // zurück in den Anfangszustand
-        isOpen = false;
-        $("cookie").classList.remove("open");
-        $("slip").classList.remove("show");
-        startWobble();
-        $("hint").textContent = "";
-      }
+function open() {                         // Keks aufbrechen, Zettel aufklappen
+  isOpen = true;
+  stopWobble();
+  $("cookie").classList.add("open");
+  $("slip").classList.add("show");
+  $("hint").textContent = "Tippe auf den Keks, um ihn nochmal zu öffnen.";
+  $("cookie").setAttribute("aria-label", "Glückskeks nochmal öffnen");
+}
+function close() {                        // zurück in den Anfangszustand
+  isOpen = false;
+  $("cookie").classList.remove("open");
+  $("slip").classList.remove("show");
+  startWobble();
+  $("hint").textContent = "";
+}
 
-      /* Tippen auf den Keks: öffnen, oder (wenn schon offen) kurz schließen und neu öffnen */
-      $("cookie").addEventListener("click", () => {
-        if (!isOpen) {
-          open();
-          return;
-        }
-        close();
-        setTimeout(open, 900);
-      });
+/* Tippen auf den Keks: öffnen, oder (wenn schon offen) kurz schließen und neu öffnen */
+$("cookie").addEventListener("click", () => {
+  if (!isOpen) { open(); return; }
+  close();
+  setTimeout(open, 900);
+});
 
-      /* Beim Laden: kurzer Hinweis, nach 1,4 Sekunden öffnet sich der Keks automatisch */
-      $("hint").textContent = "Tippe auf den Keks.";
-      setTimeout(
-        () => {
-          if (!isOpen) open();
-        },
-        reduce ? 0 : 1400,
-      );
-    </script>
-  </body>
+/* Beim Laden bleibt der Keks geschlossen und wackelt leicht.
+   Er öffnet sich erst, wenn die Person ihn antippt. */
+$("hint").textContent = "Tippe auf den Keks.";
+</script>
+</body>
 </html>
