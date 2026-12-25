@@ -110,7 +110,7 @@ const PERSONEN = {
   },
   "u0l5i4": {
     nachrichten: {
-      "2026-12": "Bei euch lacht einer laut, einer trocken und zwei kichern. Zusammen ergibt das den besten Soundtrack der Familie. Frohe Weihnachten",
+      "2026-12": "Bei euch lacht einer laut, einer trocken und zwei kichern. Zusammen ergibt das den besten Soundtrack der Familie. Frohe Weihnachten!",
       "2027-01": "Bald steht ein Abenteuer an, bei dem der Hund vorneweg läuft und alle anderen so tun, als hätten sie es geplant. Frohes Neues!",
       "2027-02": "Euer Hund hält die Familie für ein Rudel. Er hat recht, ihr seid das beste Rudel weit und breit.",
       "2027-03": "Trockener Humor, wache Töchter, ein Hund mit Meinung: Bei euch ist Fernsehen überflüssig.",
@@ -119,7 +119,7 @@ const PERSONEN = {
   },
   "b6fk9v": {
     nachrichten: {
-      "2026-12": "Der Weihnachtsmann hat Rentiere, ihr habt Ausdauer. Beim Wettlauf zum Gabentisch hätte er keine Chance. Frohe Weihnachten",
+      "2026-12": "Der Weihnachtsmann hat Rentiere, ihr habt Ausdauer. Beim Wettlauf zum Gabentisch hätte er keine Chance. Frohe Weihnachten!",
       "2027-01": "Gute Vorsätze? Habt ihr längst erledigt. Das neue Jahr bekommt von euch direkt ein Aufwärmprogramm. Frohes Neues!"
     }
   }
